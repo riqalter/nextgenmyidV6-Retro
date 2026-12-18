@@ -53,7 +53,6 @@
 
 		<div class="footer-meta">
 			<p>© {year} {identity.name}</p>
-			<p class="footer-colophon">{footer.colophon}</p>
 			<a class="back-top" href="#main">{footer.backToTop} <span aria-hidden="true">↑</span></a>
 		</div>
 	</div>
@@ -282,11 +281,6 @@
 
 		.footer-meta {
 			gap: 0.25rem 1rem;
-		}
-
-		.footer-colophon {
-			order: 1;
-			width: 100%;
 		}
 
 		.footer-landscape {

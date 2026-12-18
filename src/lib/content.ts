@@ -118,8 +118,7 @@ export const footer = {
 	contactLead: 'Good things start with a conversation.',
 	contactAction: 'Let’s talk',
 	available: 'Open to opportunities',
-	backToTop: 'Back to top',
-	colophon: '1-bit, one red, light & dark'
+	backToTop: 'Back to top'
 };
 
 /** The three accounts whose repositories fill the Work window, in fetch order. */
