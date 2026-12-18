@@ -15,7 +15,7 @@
  *      sampling makes the pattern shimmer while the source moves.
  */
 
-const VERT = `
+export const VERT = `
 attribute vec2 aPos;
 varying vec2 vUv;
 void main() {
@@ -94,7 +94,7 @@ function hexToLinear(hex: string): [number, number, number] {
 	return [to((n >> 16) & 255), to((n >> 8) & 255), to(n & 255)];
 }
 
-function compile(gl: WebGLRenderingContext, type: number, src: string) {
+export function compile(gl: WebGLRenderingContext, type: number, src: string) {
 	const sh = gl.createShader(type)!;
 	gl.shaderSource(sh, src);
 	gl.compileShader(sh);

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { footer, identity, links, nav } from '$lib/content';
+	import FooterLandscape from './FooterLandscape.svelte';
 
 	const year = new Date().getFullYear();
 </script>
@@ -57,7 +58,7 @@
 		</div>
 	</div>
 
-	<div class="footer-landscape" aria-hidden="true"></div>
+	<FooterLandscape />
 </footer>
 
 <style>
@@ -232,19 +233,6 @@
 		outline-color: var(--footer-ink);
 	}
 
-	.footer-landscape {
-		height: clamp(14rem, 30vw, 30rem);
-		margin-top: -1rem;
-		background: var(--footer-ink);
-		/* Luminance turns the white terrain into paper and lets the sky and
-		   engraving reveal the footer ground. No fixed image colors. */
-		mask-image: url('/images/footer-landscape.webp');
-		mask-mode: luminance;
-		mask-size: cover;
-		mask-position: center bottom;
-		mask-repeat: no-repeat;
-	}
-
 	@media (max-width: 900px) {
 		.footer-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -281,16 +269,6 @@
 
 		.footer-meta {
 			gap: 0.25rem 1rem;
-		}
-
-		.footer-landscape {
-			margin-top: 0;
-		}
-	}
-
-	@media (forced-colors: active) {
-		.footer-landscape {
-			display: none;
 		}
 	}
 </style>
