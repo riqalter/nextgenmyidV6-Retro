@@ -1,8 +1,8 @@
 /**
  * Every string on the site lives here.
  *
- * The CV is the source: `Mikail_Thoriq_Banowo_CV_ID_V1-1.pdf` was transcribed
- * into `roles`, `stack`, `education`, `certifications`, `awards` and
+ * The CV is the source: the printable versions in `static/cv/` (rendered by
+ * `scripts/build-cv.mjs`, so update both) were transcribed into `roles`, `stack`, `education`, `certifications`, `awards` and
  * `featured` below. The prose is translated to English and tightened for a
  * screen; nothing was invented.
  *
@@ -91,13 +91,12 @@ export const copy = {
 		"interface in front of it. Most of my work lives in Python and Go, across the " +
 		"whole machine-learning cycle — GAN-based synthetic data, computer vision, " +
 		"RAG and multi-agent systems. Right now that means co-founding Decklify, an " +
-		"AI SaaS that turns prompts, documents and web research into presentations. " +
+		"AI SaaS that turns prompts, documents and web research into presentations, " +
+		"and interning in technology resilience and recovery at Bank Rakyat Indonesia. " +
 		"The parts I enjoy most are the ones that do not photograph well: the " +
 		"training pipeline that has to survive a retrain, the API that stays up when " +
 		"the model behind it does not.",
-	cvLead:
-		'The long version. Same person, more rows — the full record as a document ' +
-		'you can print or download.',
+	cvLead: 'The full record, as a document you can print or download.',
 	contactLead:
 		'Got something that needs building, breaking, or explaining badly? The window ' +
 		'is open.'
@@ -183,6 +182,15 @@ export const projects: Project[] = featured;
 /** PENGALAMAN PROFESIONAL — the CV's work history, newest first. */
 export const roles: Role[] = [
 	{
+		title: 'Technology Resilience & Recovery (Intern)',
+		org: 'Business Continuity Management Group, PT Bank Rakyat Indonesia (Persero) Tbk',
+		place: 'Central Jakarta, Indonesia',
+		period: 'Nov 2026 – Present',
+		bullets: [
+			'On-site internship in the Business Continuity Management Group, in the area of technology resilience and recovery.'
+		]
+	},
+	{
 		title: 'Co-Founder & Full-Stack Engineer',
 		org: 'Decklify',
 		place: 'Depok, Indonesia',
@@ -197,10 +205,10 @@ export const roles: Role[] = [
 		title: 'Machine Learning Associate → Supervisor, Knowledge & Development',
 		org: 'Google Developer Groups on Campus, Universitas Gunadarma',
 		place: 'Depok, Indonesia',
-		period: 'Nov 2024 – Present',
+		period: 'Nov 2024 – Nov 2026',
 		bullets: [
-			'Teach weekly Machine Learning & AI classes to the community, covering RAG, multi-agent systems and the Model Context Protocol (MCP).',
-			'Promoted to Supervisor: lead training strategy, write internal learning material, and oversee members’ Google technology projects.'
+			'Taught weekly Machine Learning & AI classes to the community, covering RAG, multi-agent systems and the Model Context Protocol (MCP).',
+			'Promoted to Supervisor: led training strategy, wrote internal learning material, and oversaw members’ Google technology projects.'
 		]
 	},
 	{
@@ -209,8 +217,8 @@ export const roles: Role[] = [
 		place: 'Depok, Indonesia',
 		period: 'Sep 2024 – Sep 2026',
 		bullets: [
-			'Teach intermediate Go and C# practicums; coach students through debugging and technical problem-solving.',
-			'Grade practicum reports and give constructive feedback so the learning actually lands.'
+			'Taught intermediate Go and C# practicums; coached students through debugging and technical problem-solving.',
+			'Graded practicum reports and gave constructive feedback so the learning actually landed.'
 		]
 	},
 	{
@@ -303,6 +311,7 @@ export const education: Education[] = [
 
 /** SERTIFIKASI & PELATIHAN */
 export const certifications: Certification[] = [
+	{ title: 'Associate Data Scientist (Okupasi Ilmuwan Data Madya)', issuer: '', year: '2026' },
 	{ title: 'Building a Machine Learning System', issuer: 'Dicoding', year: '2025' },
 	{ title: 'Computer Vision for Industrial Inspection', issuer: 'NVIDIA', year: '2025' },
 	{ title: 'Develop GenAI Apps with Gemini and Streamlit', issuer: 'Dicoding', year: '' },
@@ -321,7 +330,7 @@ export const awards: Award[] = [
 	{ title: 'Finalist — Arkavidia 9.0 Hackvidia', org: 'Institut Teknologi Bandung (ITB)', year: '2025' },
 	{ title: 'Finalist — Regression Rumble', org: 'Neurontara Data Clash', year: '2025' },
 	{
-		title: 'Funding recipient — PKM-K 2026 (Student Creativity Program, Entrepreneurship)',
+		title: 'Finalist — PIMNAS PKM-K 2026 (Student Creativity Program, Entrepreneurship)',
 		org: 'for Decklify',
 		year: '2026'
 	},
@@ -340,6 +349,7 @@ export const languages: [string, string][] = [
 
 export const facts: [string, string][] = [
 	['Based in', identity.location],
+	['Now', 'Decklify · BRI (intern)'],
 	['Doing', 'AI/ML · Backend · Full-Stack'],
 	['Focus', 'GAN · Computer Vision · RAG · Multi-Agent'],
 	['Git', 'github.com/riqalter']
@@ -351,12 +361,12 @@ export const sections = {
 	about: { kicker: '01', title: 'About', sub: 'what I do' },
 	work: { kicker: '02', title: 'Work', sub: 'selected projects' },
 	stack: { kicker: '03', title: 'Stack', sub: 'the tools' },
-	cv: { kicker: '04', title: 'CV', sub: 'the long version' },
+	cv: { kicker: '04', title: 'CV', sub: '' },
 	contact: { kicker: '05', title: 'Contact', sub: 'get in touch' }
 } as const;
 
-/** The printed CV, served from /static so the download button always resolves. */
-export const cvFile = {
-	label: 'Mikail_Thoriq_Banowo_CV_ID_V1-1.pdf',
-	href: '/cv/mikail-thoriq-banowo-cv.pdf'
-};
+/** The printed CVs, served from /static so the download buttons always resolve. */
+export const cvFiles = [
+	{ lang: 'en', label: 'English', href: '/cv/mikail-thoriq-banowo-cv-en.pdf' },
+	{ lang: 'id', label: 'Bahasa Indonesia', href: '/cv/mikail-thoriq-banowo-cv.pdf' }
+] as const;

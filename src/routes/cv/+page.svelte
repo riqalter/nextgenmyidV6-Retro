@@ -4,7 +4,7 @@
 		awards,
 		certifications,
 		copy,
-		cvFile,
+		cvFiles,
 		education,
 		identity,
 		links,
@@ -25,7 +25,11 @@
 	<SectionHead kicker={sections.cv.kicker} title={sections.cv.title} sub={sections.cv.sub} />
 
 	<div class="cv-actions" use:zoom={400}>
-		<a class="btn btn--default" href={cvFile.href} download>Download the PDF</a>
+		{#each cvFiles as file, i (file.href)}
+			<a class="btn" class:btn--default={i === 0} href={file.href} hreflang={file.lang} download
+				>Download PDF — <span lang={file.lang}>{file.label}</span></a
+			>
+		{/each}
 		<button class="btn" type="button" onclick={() => window.print()}>Print this page</button>
 	</div>
 </section>
@@ -114,7 +118,7 @@
 						{#each certifications as cert (cert.title)}
 							<li>
 								<span class="cv-list-main">{cert.title}</span>
-								<span class="cv-list-meta">{cert.issuer}{cert.year ? ` · ${cert.year}` : ''}</span>
+								<span class="cv-list-meta">{[cert.issuer, cert.year].filter(Boolean).join(' · ')}</span>
 							</li>
 						{/each}
 					</ul>
@@ -149,9 +153,13 @@
 		</Window>
 	</div>
 
-	<p class="cv-foot">
-		<a class="btn" href={cvFile.href} download>Download the PDF ({cvFile.label})</a>
-	</p>
+	<div class="cv-actions cv-foot">
+		{#each cvFiles as file (file.href)}
+			<a class="btn" href={file.href} hreflang={file.lang} download
+				>Download PDF — <span lang={file.lang}>{file.label}</span></a
+			>
+		{/each}
+	</div>
 </section>
 
 <style>

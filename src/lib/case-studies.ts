@@ -22,12 +22,12 @@ export const caseStudies: Record<string, CaseStudy> = {
 		problem: 'Turning a prompt, a document or web research into a presentation involves gathering sources, shaping a story and making the slides editable.',
 		constraints: 'Generation is only one part of the product: people also need to find saved decks, revise them, export them and pay for usage.',
 		decision: 'Decklify connects ingestion and retrieval with a slide-generation pipeline and an in-browser editor. Editable output leaves room for human review rather than making generation the final step. I lead the end-to-end product and designed the pay-as-you-go credit model with Pakasir checkout, alongside library, search, regeneration and export.',
-		result: 'Took the product from concept to public launch and secured PKM-K 2026 funding. These are documented project milestones; no adoption or generation-quality metric is asserted here.',
+		result: 'Took the product from concept to public launch and secured PKM-K 2026 funding, then reached the PIMNAS final. These are documented project milestones; no adoption or generation-quality metric is asserted here.',
 		steps: ['Prompt, document or research', 'Retrieve sources and generate slides', 'Review, edit and export'],
 		caption: 'Product workflow from the CV and project description; an overview rather than a complete infrastructure map.',
 		evidence: [
 			{ title: 'Public product', detail: 'Open Decklify to inspect the presentation workflow.', href: 'https://decklify.id' },
-			{ title: 'Role and funding milestone', detail: 'The Decklify experience and awards entries record engineering ownership and PKM-K funding.', href: '/cv/#experience' }
+			{ title: 'Role and funding milestone', detail: 'The Decklify experience and awards entries record engineering ownership, PKM-K funding and the PIMNAS final.', href: '/cv/#experience' }
 		]
 	},
 	'manga-translator': {

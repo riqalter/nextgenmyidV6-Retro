@@ -102,7 +102,7 @@
 			<article class="job">
 				<h3>{cert.title}</h3>
 				{#if cert.year}<p class="job-period">{cert.year}</p>{/if}
-				<p class="job-org">{cert.issuer}</p>
+				{#if cert.issuer}<p class="job-org">{cert.issuer}</p>{/if}
 			</article>
 		{/each}
 	</div>

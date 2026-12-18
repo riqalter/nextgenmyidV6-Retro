@@ -218,8 +218,10 @@ canonical URLs and public paths. Change its origin if moving domains. Sitemap
 and robots endpoints are prerendered as `build/sitemap.xml` and `build/robots.txt`.
 Pages use directory-style URLs with trailing slashes.
 
-The original PDF is served at `/cv/mikail-thoriq-banowo-cv.pdf`; the CV route
-also has a print stylesheet. Theme and motion preferences resolve before first
+The printable CVs are served at `/cv/mikail-thoriq-banowo-cv.pdf` (Indonesian)
+and `/cv/mikail-thoriq-banowo-cv-en.pdf` (English). Edit `scripts/build-cv.mjs`
+and run `npm run cv:build` to regenerate both; it needs a local Google Chrome.
+The CV route also has a print stylesheet. Theme and motion preferences resolve before first
 paint; preserve the existing keyboard focus, reduced-motion and hidden-tab
 animation behavior. The unused Japanese font was removed; body and mono fonts
 load only their Latin subsets, with system fallback for other scripts.
